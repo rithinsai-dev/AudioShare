@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+
+    <!-- Assembly metadata (version is overridden by CI via -p:Version=) -->
+    <Version>1.0.0</Version>
+    <AssemblyTitle>AudioShare</AssemblyTitle>
+    <Product>AudioShare</Product>
+    <Description>Mirror audio to two earphones simultaneously using WASAPI loopback capture.</Description>
+    <Copyright>Copyright © 2024 AudioShare Contributors</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+</Project>

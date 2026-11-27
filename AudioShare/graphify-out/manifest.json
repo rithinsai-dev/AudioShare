@@ -1,0 +1,68 @@
+{
+  "App.xaml": {
+    "mtime": 1794322607.3828785,
+    "seen": 1795796751.9984713,
+    "ast_hash": "d1de2514876a9a447b0e7124d055d97d",
+    "semantic_hash": "d1de2514876a9a447b0e7124d055d97d"
+  },
+  "App.xaml.cs": {
+    "mtime": 1794322607.385319,
+    "seen": 1795796751.9984713,
+    "ast_hash": "92feb3156f7d2951df33e1e70eae3280",
+    "semantic_hash": "92feb3156f7d2951df33e1e70eae3280"
+  },
+  "AssemblyInfo.cs": {
+    "mtime": 1794322607.385319,
+    "seen": 1795796751.9984713,
+    "ast_hash": "8a158a8a488c0dd7d226a06783fc2860",
+    "semantic_hash": "8a158a8a488c0dd7d226a06783fc2860"
+  },
+  "AudioProviders.cs": {
+    "mtime": 1795802552.7282343,
+    "seen": 1795802610.5411813,
+    "ast_hash": "765b500635bf568a775999d0377524c6",
+    "semantic_hash": ""
+  },
+  "AudioRoutingEngine.cs": {
+    "mtime": 1795803226.5513651,
+    "seen": 1795803296.943417,
+    "ast_hash": "cd7e498f289fd1409cc54ce994bc3659",
+    "semantic_hash": ""
+  },
+  "AudioShare.csproj": {
+    "mtime": 1795803226.5943449,
+    "seen": 1795803296.943417,
+    "ast_hash": "c91755c5ed49e9757a0974192f342ba8",
+    "semantic_hash": ""
+  },
+  "DeviceEnumeration.cs": {
+    "mtime": 1795801088.4985373,
+    "seen": 1795801142.094855,
+    "ast_hash": "7bd878b2bfb050b6b2fec11dbbfd629c",
+    "semantic_hash": ""
+  },
+  "DiagLog.cs": {
+    "mtime": 1795803211.832954,
+    "seen": 1795803296.943417,
+    "ast_hash": "3c8368ab5f210804a333689a58390805",
+    "semantic_hash": ""
+  },
+  "MainWindow.xaml": {
+    "mtime": 1795802564.7067196,
+    "seen": 1795802610.5411813,
+    "ast_hash": "c9e5919fd68cb00ec9d6300a3426f9bc",
+    "semantic_hash": ""
+  },
+  "MainWindow.xaml.cs": {
+    "mtime": 1795802589.517936,
+    "seen": 1795802610.5411813,
+    "ast_hash": "84e8b3fcf05ceafa9f0907d1ac538bab",
+    "semantic_hash": ""
+  },
+  "MuteStatePersistence.cs": {
+    "mtime": 1795801917.4093788,
+    "seen": 1795802012.9961083,
+    "ast_hash": "102a5cc7f0c8856b87a937a0c90edac1",
+    "semantic_hash": ""
+  }
+}

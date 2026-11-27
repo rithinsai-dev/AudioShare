@@ -1,0 +1,25 @@
+# Build output
+AudioShare/bin/
+AudioShare/obj/
+
+# VS / Rider
+.vs/
+*.user
+*.suo
+.idea/
+*.DotSettings.user
+
+# graphify runtime cache and dated backups (keep graph.json, GRAPH_REPORT.md, graph.html)
+AudioShare/graphify-out/cache/
+AudioShare/graphify-out/20*/
+AudioShare/graphify-out/.graphify_python
+graphify-out/cache/
+graphify-out/20*/
+graphify-out/.graphify_python
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Publish output (produced by CI; not checked in)
+publish/

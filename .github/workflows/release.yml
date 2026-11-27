@@ -1,0 +1,74 @@
+name: Release
+
+# Triggers when you push a version tag, e.g.:
+#   git tag v1.0.0
+#   git push --tags
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write   # needed to create GitHub Releases
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Strip the 'v' prefix from the tag (v1.2.3 → 1.2.3) for the assembly version.
+      - name: Derive version
+        id: ver
+        shell: bash
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish (self-contained, win-x64)
+        run: >
+          dotnet publish AudioShare/AudioShare.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -p:DebugSymbols=false
+          -p:Version=${{ steps.ver.outputs.version }}
+          -o ./publish
+
+      # WPF always emits a handful of native rendering DLLs that cannot be
+      # embedded in the single-file bundle.  Zip the whole publish folder so
+      # users get everything they need in one download.
+      - name: Zip release folder
+        shell: pwsh
+        run: |
+          Compress-Archive -Path ./publish/* `
+            -DestinationPath ./AudioShare-${{ github.ref_name }}-win-x64.zip
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AudioShare ${{ github.ref_name }}
+          body: |
+            ## AudioShare ${{ github.ref_name }}
+
+            ### Download
+            1. Download **`AudioShare-${{ github.ref_name }}-win-x64.zip`** below.
+            2. Extract the zip anywhere.
+            3. Run **`AudioShare.exe`** inside the extracted folder.
+
+            > **Windows SmartScreen warning?**
+            > Click **More info → Run anyway**.
+            > The app is open-source and unsigned (no paid certificate).
+
+            ### What's new
+            See [commit history](../../commits/${{ github.ref_name }}) for details.
+          files: AudioShare-${{ github.ref_name }}-win-x64.zip
+          generate_release_notes: false
